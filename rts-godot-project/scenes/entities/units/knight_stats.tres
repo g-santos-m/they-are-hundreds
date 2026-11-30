@@ -7,6 +7,6 @@ script = ExtResource("1_m2ndo")
 unit_type = "Knight"
 max_health = 40.0
 movement_speed = 190.0
-attack_damage = 5.0
+attack_damage = 7.0
 attack_rate = 0.8
 metadata/_custom_type_script = "uid://b48a5nmsj1ho0"

@@ -22,12 +22,12 @@ func _ready() -> void:
 
 
 func increment_gold():
-	_gold += 10
+	_gold += 20
 	resources_updated.emit(get_resources_dict())
 
 
 func increment_wood():
-	_wood += 10
+	_wood += 15
 	resources_updated.emit(get_resources_dict())
 
 
