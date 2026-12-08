@@ -235,7 +235,7 @@ navigation_layers = 2
 
 [node name="BuildManager" parent="." unique_id=1772456519 groups=["build_manager"] instance=ExtResource("11_v6ha0")]
 
-[node name="ResourceManager" parent="." unique_id=578601721 instance=ExtResource("9_dga24")]
+[node name="ResourceManager" parent="." unique_id=578601721 groups=["persistance"] instance=ExtResource("9_dga24")]
 
 [node name="SelectionComponent" parent="." unique_id=425500261 instance=ExtResource("18_gmpev")]
 
@@ -246,16 +246,16 @@ camera_speed = 600.0
 [node name="Entities" type="Node2D" parent="." unique_id=241448842 groups=["entities_node", "navigation_obstacles"]]
 y_sort_enabled = true
 
-[node name="Buildings" type="Node2D" parent="Entities" unique_id=1444612958 groups=["buildings_node"]]
+[node name="Buildings" type="Node2D" parent="Entities" unique_id=1444612958 groups=["buildings_node", "persistance"]]
 y_sort_enabled = true
 
 [node name="Castle_1" parent="Entities/Buildings" unique_id=363965524 instance=ExtResource("4_sk5k4")]
 position = Vector2(2079, 823)
 
-[node name="Enemies" type="Node2D" parent="Entities" unique_id=944995510 groups=["enemies_node"]]
+[node name="Enemies" type="Node2D" parent="Entities" unique_id=944995510 groups=["enemies_node", "persistance"]]
 y_sort_enabled = true
 
-[node name="Units" type="Node2D" parent="Entities" unique_id=735790064 groups=["units"]]
+[node name="Units" type="Node2D" parent="Entities" unique_id=735790064 groups=["persistance", "units"]]
 y_sort_enabled = true
 
 [node name="Resources" type="Node2D" parent="Entities" unique_id=1112840135 groups=["resources_node"]]
@@ -378,7 +378,7 @@ position = Vector2(5, 1623)
 [node name="Tree33" parent="Entities/Resources" unique_id=1592483416 instance=ExtResource("8_dnkej")]
 position = Vector2(-63, 1628)
 
-[node name="WaveManager" parent="." unique_id=311805089 instance=ExtResource("7_s8va5")]
+[node name="WaveManager" parent="." unique_id=311805089 groups=["persistance"] instance=ExtResource("7_s8va5")]
 time_between_waves = 0.5
 
 [node name="EnemySpawner1" parent="WaveManager" unique_id=1594341160 instance=ExtResource("8_dga24")]

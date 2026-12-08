@@ -53,6 +53,10 @@ func get_rect_global() -> Rect2:
 	return rect
 
 
+func save_node() -> Dictionary:
+	return $SavingComponent.save_node()
+
+
 func _on_destroyed() -> void:
 	_printer.cprint("has been destroyed")
 	destroyed.emit()

@@ -6,6 +6,8 @@ signal back_to_menu
 
 
 func _ready() -> void:
+	if PersistanceManager.load_save_flag:
+		PersistanceManager.load_game(self)
 	$WaveManager.last_wave_ended.connect(_on_last_wave_ended)
 	$Hud.back_to_menu.connect(_on_back_to_menu)
 	castle.destroyed.connect(_on_castle_destroyed)

@@ -5,8 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://c5gnb8pjh4aki" path="res://assets/textures/ui/hud/arrow_back_64dp_FED99A_FILL1_wght700_GRAD0_opsz48.png" id="3_i7cn7"]
 [ext_resource type="Texture2D" uid="uid://rc87s0ckex2x" path="res://assets/textures/ui/hud/arrow_back_64dp_F2C373_FILL0_wght700_GRAD0_opsz48.png" id="4_wi7h6"]
 [ext_resource type="Texture2D" uid="uid://befob2xgipjkj" path="res://assets/textures/ui/hud/play_arrow_64dp_D0A960_FILL1_wght700_GRAD0_opsz48.png" id="5_d4ey6"]
+[ext_resource type="Texture2D" uid="uid://d1vgf1761v8k5" path="res://assets/textures/ui/hud/save_64dp_D0A960_FILL1_wght700_GRAD0_opsz48.png" id="5_dwfgq"]
 [ext_resource type="Texture2D" uid="uid://02jw8rvux0e0" path="res://assets/textures/ui/hud/pause_64dp_D0A960_FILL1_wght700_GRAD0_opsz48.png" id="5_wi7h6"]
 [ext_resource type="Texture2D" uid="uid://bhc77p3a3khr5" path="res://assets/textures/ui/hud/play_arrow_64dp_FED99A_FILL1_wght700_GRAD0_opsz48.png" id="6_i7cn7"]
+[ext_resource type="Texture2D" uid="uid://nbsf247c10ol" path="res://assets/textures/ui/hud/save_64dp_FED99A_FILL1_wght700_GRAD0_opsz48.png" id="6_ojjnk"]
+[ext_resource type="Texture2D" uid="uid://bhcjurp7mspn" path="res://assets/textures/ui/hud/save_64dp_F2C373_FILL1_wght700_GRAD0_opsz48.png" id="7_do6c5"]
 [ext_resource type="Texture2D" uid="uid://ce0ivjrty6t3h" path="res://assets/textures/ui/hud/pause_64dp_F2C373_FILL1_wght700_GRAD0_opsz48.png" id="7_obsq7"]
 [ext_resource type="Texture2D" uid="uid://bvqoggy0vdcvw" path="res://assets/textures/ui/hud/play_arrow_64dp_F2C373_FILL1_wght700_GRAD0_opsz48.png" id="7_y17yl"]
 [ext_resource type="Texture2D" uid="uid://3s1xin3opqcq" path="res://assets/textures/ui/hud/volume_mute_64dp_D0A960_FILL1_wght700_GRAD0_opsz48.png" id="8_d4ey6"]
@@ -31,14 +34,19 @@ theme_override_constants/separation = 8
 
 [node name="BackButton" parent="HBoxContainer" unique_id=1969232425 instance=ExtResource("1_oysaa")]
 layout_mode = 2
-mouse_filter = 1
 texture_pressed = ExtResource("3_i7cn7")
 texture_hover = ExtResource("4_wi7h6")
+
+[node name="SaveButton" parent="HBoxContainer" unique_id=316366610 instance=ExtResource("1_oysaa")]
+layout_mode = 2
+texture_normal = ExtResource("5_dwfgq")
+texture_pressed = ExtResource("6_ojjnk")
+texture_hover = ExtResource("7_do6c5")
+icon = ExtResource("5_dwfgq")
 
 [node name="PlayButton" parent="HBoxContainer" unique_id=2118687102 instance=ExtResource("1_oysaa")]
 visible = false
 layout_mode = 2
-mouse_filter = 1
 texture_normal = ExtResource("5_d4ey6")
 texture_pressed = ExtResource("6_i7cn7")
 texture_hover = ExtResource("7_y17yl")
@@ -46,7 +54,6 @@ icon = ExtResource("5_d4ey6")
 
 [node name="PauseButton" parent="HBoxContainer" unique_id=1531264378 instance=ExtResource("1_oysaa")]
 layout_mode = 2
-mouse_filter = 1
 texture_normal = ExtResource("5_wi7h6")
 texture_pressed = ExtResource("9_y17yl")
 texture_hover = ExtResource("7_obsq7")

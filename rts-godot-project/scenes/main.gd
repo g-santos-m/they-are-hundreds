@@ -9,9 +9,11 @@ var _level: Node2D
 
 @onready var _printer: Printer = Printer.new(name)
 
+
 func _ready() -> void:
 	_printer.cprint("game initiated")
 	_on_back_to_menu()
+
 
 func _on_start_game() -> void:
 	_level = level_1_scene.instantiate()
@@ -19,6 +21,7 @@ func _on_start_game() -> void:
 	_level.back_to_menu.connect(_on_back_to_menu)
 	add_child(_level)
 	_printer.cprint("level screen on view")
+
 
 func _on_back_to_menu() -> void:
 	_menu_screen = menu_screen_scene.instantiate()

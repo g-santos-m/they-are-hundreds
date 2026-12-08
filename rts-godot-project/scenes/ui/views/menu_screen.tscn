@@ -193,12 +193,12 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -400.0
-offset_top = 64.0
+offset_top = 32.0
 offset_right = 400.0
-offset_bottom = 734.0
+offset_bottom = 778.0
 grow_horizontal = 2
 offset_transform_enabled = true
-theme_override_constants/separation = 32
+theme_override_constants/separation = 24
 
 [node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=415976416]
 layout_mode = 2
@@ -218,6 +218,11 @@ font_size = 64
 [node name="StartGameButton" parent="VBoxContainer" unique_id=330660929 instance=ExtResource("3_0vi41")]
 layout_mode = 2
 size_flags_horizontal = 6
+
+[node name="LoadGameButton" parent="VBoxContainer" unique_id=651092531 instance=ExtResource("3_0vi41")]
+layout_mode = 2
+size_flags_horizontal = 6
+label_text = "Load Game"
 
 [node name="QuitButton" parent="VBoxContainer" unique_id=1982383288 instance=ExtResource("3_0vi41")]
 layout_mode = 2
