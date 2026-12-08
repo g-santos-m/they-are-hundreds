@@ -19,6 +19,7 @@ config/icon="uid://c051n6vrx8oel"
 
 Soundtrack="*uid://buf4hx0ussus3"
 GlobalVariables="*uid://bb4116ife7kq7"
+PersistanceManager="*uid://d1brbjxasybq0"
 
 [display]
 

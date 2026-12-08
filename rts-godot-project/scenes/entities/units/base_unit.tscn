@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://8xix0i3rrvlw" path="res://assets/textures/entities/units/worker1.png" id="4_xypht"]
 [ext_resource type="Texture2D" uid="uid://bj755bjrrlli7" path="res://assets/textures/entities/units/worker2.png" id="5_88e8r"]
 [ext_resource type="Texture2D" uid="uid://g67atihhyk8u" path="res://assets/textures/entities/units/worker3.png" id="6_5jg8g"]
+[ext_resource type="PackedScene" uid="uid://xwmkq2hv7j3b" path="res://scenes/entities/components/saving_component.tscn" id="7_4fbn4"]
 [ext_resource type="PackedScene" uid="uid://cfqtyidaoicm7" path="res://scenes/entities/components/health_component.tscn" id="7_xpu48"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k1lsw"]
@@ -52,3 +53,5 @@ avoidance_enabled = true
 
 [node name="HealthComponent" parent="." unique_id=1745330916 instance=ExtResource("7_xpu48")]
 position = Vector2(0, -64)
+
+[node name="SavingComponent" parent="." unique_id=1551973091 instance=ExtResource("7_4fbn4")]

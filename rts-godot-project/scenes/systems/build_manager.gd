@@ -136,7 +136,7 @@ func _spawn_unit(unit: BaseUnit) -> void:
 func _spawn_building(building: BaseBuilding) -> void:
 	if _request_resources(building.name):
 		building.global_position = _ghost_building.global_position \
-				+ Vector2(0, (_ghost_building.get_rect().size.y / 2))
+				+ Vector2(0, (_ghost_building.get_rect().size.y / 2 - 3))
 		building.tree_exited.connect(_rebake_navigation)
 		_entities_node.get_node("Buildings").add_child(building)
 		_rebake_navigation()
@@ -213,7 +213,7 @@ func _get_area_with_margins(area: Rect2) -> Rect2:
 func _clear_placing_state() -> void:
 	if _entity_being_placed_name == "tower":
 		placing_tower.emit(false)
-	if _entity_being_placed_name == "wall":
+	elif _entity_being_placed_name == "wall":
 		_wall_building_manager = null
 		_wall_building_mode = false
 		_selection_comp.toggle_active(true)
@@ -234,7 +234,7 @@ func _on_spawn_walls(tiles: Array[Vector2]) -> void:
 		if _request_resources("Wall"):
 			var wall: Wall = wall_scene.instantiate()
 			wall.global_position = _base_layer.map_to_local(tile) + \
-					Vector2(0, GlobalVariables.TILE_SIZE.y / 2)
+					Vector2(0, GlobalVariables.TILE_SIZE.y / 2 - 4)
 			wall.tree_exited.connect(_rebake_navigation)
 			_entities_node.get_node("Buildings").add_child(wall)
 			walls_in_map.append(wall)
@@ -244,6 +244,14 @@ func _on_spawn_walls(tiles: Array[Vector2]) -> void:
 	update_walls.emit()
 	_rebake_navigation()
 	_clear_placing_state()
+
+
+func spawn_wall_from_save_file(wall: Wall) -> void:
+	walls_in_map.append(wall)
+	wall.tree_exited.connect(_rebake_navigation)
+	wall.tree_exiting.connect(_on_wall_exiting.bind(wall))
+	_entities_node.get_node("Buildings").add_child(wall)
+	update_walls.emit()
 
 
 func _on_wall_exiting(wall: Wall) -> void:

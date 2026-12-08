@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://xwmkq2hv7j3b"]
+
+[ext_resource type="Script" uid="uid://bx7hop1f7chb3" path="res://scenes/entities/components/saving_component.gd" id="1_i2n4x"]
+
+[node name="SavingComponent" type="Node" unique_id=1551973091]
+script = ExtResource("1_i2n4x")

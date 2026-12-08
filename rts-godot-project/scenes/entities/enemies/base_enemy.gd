@@ -101,6 +101,10 @@ func take_damage(damage: float) -> void:
 	_health_comp.take_damage(damage)
 
 
+func save_node() -> Dictionary:
+	return $SavingComponent.save_node()
+
+
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
 	move_and_slide()
@@ -151,7 +155,7 @@ func _get_nearest_target(entities: Array[Node2D]) -> PhysicsBody2D:
 # De esta manera se intenta evitar que todos los enemigos se dirijan al mismo punto exacto.
 func _get_random_target_point(building: StaticBody2D) -> Vector2:
 	var collision_shape: CollisionShape2D = building.get_children().filter(
-		func(node: Node2D) -> bool:
+		func(node: Node) -> bool:
 			return node.is_class("CollisionShape2D"),
 	)[0]
 

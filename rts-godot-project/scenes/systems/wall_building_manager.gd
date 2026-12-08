@@ -120,7 +120,10 @@ func _check_building_overlap() -> void:
 	for resource in _entities_node.get_node("Resources").get_children():
 		obstacles.append(_get_area_with_margins(resource.get_rect_global()))
 	for building in _entities_node.get_node("Buildings").get_children():
-		obstacles.append(_get_area_with_margins(building.get_rect_global()))
+		if building is Wall:
+			obstacles.append(building.get_rect_global())
+		else:
+			obstacles.append(_get_area_with_margins(building.get_rect_global()))
 	for cell in _water_cells:
 		obstacles.append(_get_area_with_margins(
 				Rect2(
