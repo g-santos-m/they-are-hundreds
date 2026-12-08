@@ -92,6 +92,8 @@ func set_selected(value):
 func set_target_position(target_position: Vector2) -> void:
 	_nav_agent.target_position = target_position
 
+func save_node() -> Dictionary:
+	return $SavingComponent.save_node()
 
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity

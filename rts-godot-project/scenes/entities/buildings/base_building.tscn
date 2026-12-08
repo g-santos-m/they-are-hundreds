@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xkf1bg82tx8p" path="res://scenes/entities/buildings/base_building.gd" id="1_5gihx"]
 [ext_resource type="Texture2D" uid="uid://dcd7xkwpw6pqe" path="res://assets/textures/entities/buildings/castle.png" id="2_3tb7l"]
 [ext_resource type="PackedScene" uid="uid://cfqtyidaoicm7" path="res://scenes/entities/components/health_component.tscn" id="3_hol23"]
+[ext_resource type="PackedScene" uid="uid://xwmkq2hv7j3b" path="res://scenes/entities/components/saving_component.tscn" id="4_3tb7l"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i2g43"]
 radius = 40.0
@@ -29,3 +30,5 @@ affect_navigation_mesh = true
 
 [node name="HealthComponent" parent="." unique_id=1745330916 instance=ExtResource("3_hol23")]
 position = Vector2(0, -139)
+
+[node name="SavingComponent" parent="." unique_id=1551973091 instance=ExtResource("4_3tb7l")]

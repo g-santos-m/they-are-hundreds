@@ -9,10 +9,22 @@ signal resources_updated(resources: Dictionary)
 @export var auto_gather_increment: int = 5
 @export var auto_gather_interval: int = 5		# En segundos.
 
-var _population: int = 0
-var _max_population: int = starting_max_population
-var _gold: int = starting_gold
-var _wood: int = starting_wood
+var _population: int = 0:
+	set(new_value):
+		_population = new_value
+		resources_updated.emit(get_resources_dict())
+var _max_population: int = starting_max_population:
+	set(new_value):
+		_max_population = new_value
+		resources_updated.emit(get_resources_dict())
+var _gold: int = starting_gold:
+	set(new_value):
+		_gold = new_value
+		resources_updated.emit(get_resources_dict())
+var _wood: int = starting_wood:
+	set(new_value):
+		_wood = new_value
+		resources_updated.emit(get_resources_dict())
 
 @onready var _auto_gather_timer: Timer = $Timer
 
@@ -23,27 +35,22 @@ func _ready() -> void:
 
 func increment_gold():
 	_gold += 20
-	resources_updated.emit(get_resources_dict())
 
 
 func increment_wood():
 	_wood += 15
-	resources_updated.emit(get_resources_dict())
 
 
 func increment_max_population() -> void:
 	_max_population += 5
-	resources_updated.emit(get_resources_dict())
 
 
 func decrement_max_population() -> void:
 	_max_population -= 5
-	resources_updated.emit(get_resources_dict())
 
 
 func decrement_population() -> void:
 	_population -= 1
-	resources_updated.emit(get_resources_dict())
 
 
 func decrement_resources(resources_needed: Array[int], is_unit: bool) -> bool:
@@ -56,7 +63,6 @@ func decrement_resources(resources_needed: Array[int], is_unit: bool) -> bool:
 		_wood -= resources_needed[1]
 		if is_unit:
 			_population += 1
-		resources_updated.emit(get_resources_dict())
 		return true
 	else:
 		return false
@@ -70,7 +76,17 @@ func get_resources_dict() -> Dictionary:
 		"wood": _wood,
 	}
 
+
+func save_node() -> Dictionary:
+	return {
+		"path": get_path(),
+		"_population": _population,
+		"_max_population": _max_population,
+		"_gold": _gold,
+		"_wood": _wood,
+	}
+
+
 func _auto_gather_resources() -> void:
 	_gold += auto_gather_increment
 	_wood += auto_gather_increment
-	resources_updated.emit(get_resources_dict())

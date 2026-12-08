@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dn72hx05oapx5" path="res://scenes/entities/components/attack_component.tscn" id="7_ohmky"]
 [ext_resource type="PackedScene" uid="uid://dyjc7xlgqf668" path="res://scenes/entities/components/range_component.tscn" id="8_13q7i"]
 [ext_resource type="PackedScene" uid="uid://cfqtyidaoicm7" path="res://scenes/entities/components/health_component.tscn" id="9_2g3lp"]
+[ext_resource type="PackedScene" uid="uid://xwmkq2hv7j3b" path="res://scenes/entities/components/saving_component.tscn" id="9_i2g43"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xqses"]
 animations = [{
@@ -79,3 +80,5 @@ monitorable = false
 
 [node name="DetectionBox" type="CollisionShape2D" parent="DetectionRange" unique_id=676277600]
 shape = SubResource("CircleShape2D_xqses")
+
+[node name="SavingComponent" parent="." unique_id=1551973091 instance=ExtResource("9_i2g43")]
