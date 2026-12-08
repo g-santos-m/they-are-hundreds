@@ -6,7 +6,7 @@
 script = ExtResource("1_cb70f")
 building_type = "Tower"
 max_health = 50.0
-attack_damage = 3.0
+attack_damage = 5.0
 detection_range = 250.0
 attack_rate = 1.0
 metadata/_custom_type_script = "uid://dwoqornt0ly0k"

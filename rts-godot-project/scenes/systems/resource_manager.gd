@@ -34,11 +34,11 @@ func _ready() -> void:
 
 
 func increment_gold():
-	_gold += 10
+	_gold += 20
 
 
 func increment_wood():
-	_wood += 10
+	_wood += 15
 
 
 func increment_max_population() -> void:
