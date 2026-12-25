@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c25sndx3lq54t"]
+
+[ext_resource type="PackedScene" uid="uid://1omyikrr2oxx" path="res://scenes/entities/units/base_unit.tscn" id="1_k5xpp"]
+[ext_resource type="Script" uid="uid://bvc5vhf4l0ypu" path="res://scenes/entities/units/knight.gd" id="2_kclqp"]
+[ext_resource type="Resource" uid="uid://1uufhhb5h72i" path="res://scenes/entities/units/knight_stats.tres" id="3_7vpev"]
+[ext_resource type="Texture2D" uid="uid://dkwlxebo24og4" path="res://assets/textures/entities/units/knight0.png" id="4_7vpev"]
+[ext_resource type="Texture2D" uid="uid://b62x71lyvjj6v" path="res://assets/textures/entities/units/knight1.png" id="5_t16lg"]
+[ext_resource type="Texture2D" uid="uid://ce27nlqtit757" path="res://assets/textures/entities/units/knight2.png" id="6_tv7ik"]
+[ext_resource type="Texture2D" uid="uid://dnkbcmbnfpog0" path="res://assets/textures/entities/units/knight3.png" id="7_0h1v6"]
+[ext_resource type="PackedScene" uid="uid://dn72hx05oapx5" path="res://scenes/entities/components/attack_component.tscn" id="8_7vpev"]
+[ext_resource type="PackedScene" uid="uid://dyjc7xlgqf668" path="res://scenes/entities/components/range_component.tscn" id="9_t16lg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xqses"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7vpev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t16lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tv7ik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0h1v6")
+}],
+"loop": 1,
+"name": &"animation",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tv7ik"]
+radius = 18.0
+height = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0h1v6"]
+radius = 100.0
+
+[node name="Knight" unique_id=1996506914 instance=ExtResource("1_k5xpp")]
+script = ExtResource("2_kclqp")
+stats = ExtResource("3_7vpev")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=132714460]
+sprite_frames = SubResource("SpriteFrames_xqses")
+
+[node name="AttackComponent" parent="." index="4" unique_id=1962093505 instance=ExtResource("8_7vpev")]
+
+[node name="AttackRange" parent="." index="5" unique_id=1357743773 instance=ExtResource("9_t16lg")]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" index="0" unique_id=833765658]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_tv7ik")
+
+[node name="DetectionRange" parent="." index="6" unique_id=1723907517 instance=ExtResource("9_t16lg")]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" index="0" unique_id=1341086323]
+visible = false
+position = Vector2(0, -13)
+shape = SubResource("CircleShape2D_0h1v6")

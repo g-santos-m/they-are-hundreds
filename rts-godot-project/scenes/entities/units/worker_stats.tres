@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BaseUnitStats" format=3 uid="uid://bl4nm1ysnp8j7"]
+
+[ext_resource type="Script" uid="uid://b48a5nmsj1ho0" path="res://scenes/entities/units/base_unit_stats.gd" id="1_j0p7c"]
+
+[resource]
+script = ExtResource("1_j0p7c")
+detection_range = 0.0
+metadata/_custom_type_script = "uid://b48a5nmsj1ho0"

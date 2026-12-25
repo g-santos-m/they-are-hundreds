@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://byyq7itu1ttar"]
+
+[ext_resource type="PackedScene" uid="uid://1omyikrr2oxx" path="res://scenes/entities/units/base_unit.tscn" id="1_ba5xg"]
+[ext_resource type="Script" uid="uid://db6kl6vvctiuh" path="res://scenes/entities/units/worker.gd" id="1_ewj7k"]
+[ext_resource type="Resource" uid="uid://bl4nm1ysnp8j7" path="res://scenes/entities/units/worker_stats.tres" id="2_rnapk"]
+[ext_resource type="PackedScene" uid="uid://dyjc7xlgqf668" path="res://scenes/entities/components/range_component.tscn" id="6_1uc5k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hkwyj"]
+radius = 18.0
+height = 36.0
+
+[node name="Worker" unique_id=1996506914 instance=ExtResource("1_ba5xg")]
+script = ExtResource("1_ewj7k")
+stats = ExtResource("2_rnapk")
+
+[node name="ResourceTimer" type="Timer" parent="." index="4" unique_id=1173803519]
+wait_time = 5.0
+
+[node name="RangeComponent" parent="." index="5" unique_id=1357743773 instance=ExtResource("6_1uc5k")]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeComponent" index="0" unique_id=853562560]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_hkwyj")

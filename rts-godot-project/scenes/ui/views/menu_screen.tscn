@@ -1,0 +1,230 @@
+[gd_scene format=4 uid="uid://b0b3ch0rflsiu"]
+
+[ext_resource type="Script" uid="uid://2h8h53fwcl1e" path="res://scenes/ui/views/menu_screen.gd" id="1_a8wvr"]
+[ext_resource type="PackedScene" uid="uid://uwy3k0jg5wmo" path="res://scenes/ui/components/molecules/top_bar_icons.tscn" id="2_0vi41"]
+[ext_resource type="Script" uid="uid://cjlno6u0uh557" path="res://scenes/ui/views/background.gd" id="2_04ifq"]
+[ext_resource type="Texture2D" uid="uid://cd4v3150nvdvx" path="res://assets/textures/terrain/base.png" id="2_hu0hn"]
+[ext_resource type="PackedScene" uid="uid://cn12sbpyn7pyp" path="res://scenes/ui/components/molecules/menu_screen_button.tscn" id="3_0vi41"]
+[ext_resource type="Texture2D" uid="uid://diu523epsm05d" path="res://assets/textures/terrain/base_dirt_sheet.png" id="3_svke0"]
+[ext_resource type="Texture2D" uid="uid://111fb7u632iq" path="res://assets/textures/terrain/base_sand_sheet.png" id="4_1snwc"]
+[ext_resource type="Texture2D" uid="uid://bcomqlu6llvfy" path="res://assets/textures/terrain/base_water_sheet.png" id="5_rjs1d"]
+[ext_resource type="Texture2D" uid="uid://chtm6jp0sg1ll" path="res://assets/textures/terrain/dirt_sheet.png" id="6_2gw5m"]
+[ext_resource type="Texture2D" uid="uid://hgkgug4vjb45" path="res://assets/textures/terrain/grass_sheet.png" id="7_04ifq"]
+[ext_resource type="Texture2D" uid="uid://bqw7lqvcno2w5" path="res://assets/textures/terrain/sand_sheet.png" id="8_2kf14"]
+[ext_resource type="Texture2D" uid="uid://c87lng6xctj3l" path="res://assets/textures/terrain/water_sheet.png" id="9_yk7bl"]
+[ext_resource type="Texture2D" uid="uid://day4ix61nvb5m" path="res://assets/textures/entities/buildings/house.png" id="11_2kf14"]
+[ext_resource type="Texture2D" uid="uid://df7pisxr6wp1y" path="res://assets/textures/entities/buildings/tower.png" id="12_yk7bl"]
+[ext_resource type="Texture2D" uid="uid://cwh26gsk118pg" path="res://assets/textures/entities/resources/tree.png" id="13_ublql"]
+[ext_resource type="Texture2D" uid="uid://xdn7fr3dfuyn" path="res://assets/textures/ui/title_background.png" id="15_2kf14"]
+[ext_resource type="PackedScene" uid="uid://cy4waeaf81cn3" path="res://scenes/ui/components/atoms/label_very_big.tscn" id="15_402y8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hu0hn"]
+texture = ExtResource("4_1snwc")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_svke0"]
+texture = ExtResource("5_rjs1d")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2kf14"]
+texture = ExtResource("2_hu0hn")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yk7bl"]
+texture = ExtResource("3_svke0")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_xqses"]
+tile_size = Vector2i(64, 64)
+sources/11 = SubResource("TileSetAtlasSource_svke0")
+sources/10 = SubResource("TileSetAtlasSource_hu0hn")
+sources/9 = SubResource("TileSetAtlasSource_yk7bl")
+sources/8 = SubResource("TileSetAtlasSource_2kf14")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vii2b"]
+texture = ExtResource("6_2gw5m")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yp63q"]
+texture = ExtResource("7_04ifq")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iwflw"]
+texture = ExtResource("8_2kf14")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w17a6"]
+texture = ExtResource("9_yk7bl")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vrixv"]
+tile_size = Vector2i(64, 64)
+sources/4 = SubResource("TileSetAtlasSource_vii2b")
+sources/5 = SubResource("TileSetAtlasSource_yp63q")
+sources/6 = SubResource("TileSetAtlasSource_iwflw")
+sources/7 = SubResource("TileSetAtlasSource_w17a6")
+
+[node name="MenuScreen" type="CanvasLayer" unique_id=850054882]
+script = ExtResource("1_a8wvr")
+
+[node name="Background" type="Node2D" parent="." unique_id=1783512852]
+y_sort_enabled = true
+scale = Vector2(1.6, 1.6)
+script = ExtResource("2_04ifq")
+
+[node name="TerrainLayer" type="TileMapLayer" parent="Background" unique_id=223346306]
+tile_map_data = PackedByteArray("AAAAAAEACAAAAAEAAAAAAAIACAAAAAEAAAAAAAMACwAAAAAAAAAAAAQACwACAAIAAAAAAAYACgABAAMAAAAAAAcACAABAAEAAAABAAAACAAAAAEAAAABAAEACAAAAAEAAAABAAIACAAAAAEAAAABAAMACwACAAAAAAABAAQACAAAAAAAAAABAAUACAAAAAAAAAABAAYACgACAAMAAAABAAcACAABAAEAAAACAAAACAAAAAEAAAACAAEACAAAAAEAAAACAAIACwAAAAAAAAACAAMACwACAAIAAAACAAQACAAAAAAAAAACAAUACAAAAAAAAAACAAYACgACAAEAAAACAAcACgAAAAMAAAADAAAACwAAAAIAAAADAAEACwAAAAEAAAADAAIACwACAAIAAAADAAMACAAAAAAAAAADAAQACAAAAAAAAAADAAUACAAAAAAAAAADAAYACAAAAAAAAAADAAcACgACAAMAAAAEAAIACAAAAAAAAAAEAAMACAAAAAAAAAAEAAQACAAAAAAAAAAEAAUACAAAAAAAAAAEAAYACAAAAAAAAAAEAAcACgACAAEAAAAFAAAACAAAAAAAAAAFAAEACAAAAAAAAAAFAAIACAAAAAAAAAAFAAMACAAAAAAAAAAFAAQACAAAAAAAAAAFAAUACAAAAAAAAAAFAAYACAAAAAAAAAAFAAcACAAAAAAAAAAGAAAACAAAAAAAAAAGAAEACAAAAAAAAAAGAAIACAAAAAAAAAAGAAMACAAAAAAAAAAGAAQACAAAAAAAAAAGAAUACAAAAAAAAAAGAAYACAAAAAAAAAAGAAcACAAAAAAAAAAHAAAACAAAAAAAAAAHAAEACAAAAAAAAAAHAAIACAAAAAAAAAAHAAMACAAAAAAAAAAHAAQACAAAAAAAAAAHAAUACAAAAAAAAAAHAAYACAAAAAAAAAAHAAcACAAAAAAAAAAIAAAACAAAAAAAAAAIAAEACAAAAAAAAAAIAAIACAAAAAAAAAAIAAMACAAAAAAAAAAIAAQACAAAAAAAAAAIAAUACAAAAAAAAAAIAAYACAAAAAAAAAAIAAcACAAAAAAAAAAJAAAACAAAAAAAAAAJAAEACAAAAAAAAAAJAAIACAAAAAAAAAAJAAMACAAAAAAAAAAJAAQACAAAAAAAAAAJAAUACAAAAAAAAAAJAAYACAAAAAAAAAAKAAAACAAAAAAAAAAKAAEACAAAAAAAAAAKAAIACAAAAAAAAAAKAAMACAAAAAAAAAAKAAQACAAAAAAAAAAKAAUACAAAAAAAAAAKAAYACAAAAAAAAAAKAAcACAAAAAAAAAALAAAACQADAAIAAAALAAEACQADAAEAAAALAAIACQADAAIAAAALAAMACQADAAEAAAALAAQACQADAAIAAAALAAUACQADAAEAAAALAAYACQADAAIAAAALAAcACQABAAIAAAAMAAAACAABAAAAAAAMAAEACAABAAAAAAAMAAIACAABAAAAAAAMAAMACAABAAAAAAAMAAQACAABAAAAAAAMAAUACAABAAAAAAAMAAYACAABAAAAAAAMAAcACQACAAAAAAANAAAACQAAAAIAAAANAAEACQAAAAEAAAANAAIACQAAAAIAAAANAAMACQAAAAEAAAANAAQACQAAAAIAAAANAAUACQAAAAMAAAANAAYACAABAAAAAAANAAcACQABAAAAAAAOAAAACAAAAAAAAAAOAAEACAAAAAAAAAAOAAIACAAAAAAAAAAOAAMACAAAAAAAAAAOAAQACAAAAAAAAAAOAAUACQABAAMAAAAOAAYACAABAAAAAAAOAAcACQACAAAAAAAAAAgACAABAAEAAAABAAgACAABAAEAAAACAAgACAABAAEAAAADAAgACAABAAEAAAAEAAgACgAAAAMAAAAFAAgACgACAAEAAAAGAAgACAAAAAAAAAAHAAgACAAAAAAAAAAIAAgACAAAAAAAAAAJAAgACAAAAAAAAAAKAAgACAAAAAAAAAALAAgACAAAAAAAAAAMAAgACAAAAAAAAAANAAgACAAAAAAAAAAOAAgACAAAAAAAAAAPAAAACAAAAAAAAAAPAAEACAAAAAAAAAAPAAIACAAAAAAAAAAPAAMACAAAAAAAAAAPAAQACAAAAAAAAAAPAAUACQACAAMAAAAPAAYACAABAAAAAAAPAAcACQABAAAAAAAPAAgACAAAAAAAAAD//wAACAAAAAEAAAD//wEACAAAAAEAAAD//wIACAAAAAEAAAD//wMACAAAAAEAAAD//wQACwABAAAAAAD//wYACgACAAMAAAD//wcACAABAAEAAAD//wgACAABAAEAAAD/////CAAAAAEAAAAAAP//CAAAAAEAAAABAP//CAAAAAEAAAACAP//CAAAAAEAAAADAP//CwAAAAEAAAAEAP//CAAAAAAAAAAFAP//CAAAAAAAAAAGAP//CAAAAAAAAAAHAP//CAAAAAAAAAAIAP//CAAAAAAAAAAJAP//CAAAAAAAAAAKAP//CAAAAAAAAAALAP//CQADAAEAAAAMAP//CAABAAAAAAANAP//CQAAAAEAAAAOAP//CAAAAAAAAAAPAP//CAAAAAAAAAAEAAEACAAAAAAAAAAEAAAACAAAAAAAAAAAAAUACAAAAAAAAAD//wUACAAAAAAAAAAJAAcACAAAAAAAAAAAAAAACAAAAAEAAAD//wkACAABAAEAAAAAAAkACAABAAEAAAABAAkACAABAAEAAAACAAkACAABAAEAAAADAAkACAABAAEAAAAEAAkACAABAAEAAAAFAAkACgAAAAEAAAAGAAkACAAAAAAAAAAHAAkACAAAAAAAAAAIAAkACAAAAAAAAAAJAAkACAAAAAAAAAAKAAkACAAAAAAAAAALAAkACAAAAAAAAAAMAAkACAAAAAAAAAANAAkACAAAAAAAAAAOAAkACAAAAAAAAAAPAAkACAAAAAAAAAAQAAkACAAAAAAAAAAQAP//CAAAAAAAAAAQAAAACAAAAAAAAAAQAAEACAAAAAAAAAAQAAIACAAAAAAAAAAQAAMACAAAAAAAAAAQAAQACAAAAAAAAAAQAAUACQABAAMAAAAQAAYACAABAAAAAAAQAAcACQACAAAAAAAQAAgACAAAAAAAAAAGAAoACAAAAAAAAAAHAAoACAAAAAAAAAAIAAoACAAAAAAAAAAJAAoACAAAAAAAAAAKAAoACAAAAAAAAAALAAoACAAAAAAAAAAMAAoACAAAAAAAAAANAAoACAAAAAAAAAAOAAoACAAAAAAAAAAPAAoACAAAAAAAAAAQAAoACAAAAAAAAAARAAgACAAAAAAAAAARAAkACAAAAAAAAAARAAoACAAAAAAAAAARAAQACAAAAAAAAAARAAMACAAAAAAAAAARAAIACAAAAAAAAAARAAEACAAAAAAAAAARAP//CAAAAAAAAAARAAAACAAAAAAAAAAEAAoACAABAAEAAAADAAoACAABAAEAAAACAAoACAABAAEAAAABAAoACAABAAEAAAAAAAoACAABAAEAAAD//woACAABAAEAAAARAAYACAABAAAAAAAFAAoACgAAAAIAAAARAAcACQABAAAAAAARAAUACQACAAMAAAASAAoACAAAAAAAAAASAAkACAAAAAAAAAASAAgACAAAAAAAAAASAAcACQABAAAAAAASAAYACAABAAAAAAASAAUACQACAAMAAAASAAQACAAAAAAAAAASAAMACAAAAAAAAAASAP//CAAAAAAAAAASAAAACAAAAAAAAAASAAEACAAAAAAAAAASAAIACAAAAAAAAAA=")
+tile_set = SubResource("TileSet_xqses")
+
+[node name="Buildings" type="Node2D" parent="Background" unique_id=211921729]
+y_sort_enabled = true
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="House" type="Sprite2D" parent="Background/Buildings" unique_id=503417857]
+position = Vector2(993.125, 138.75)
+texture = ExtResource("11_2kf14")
+
+[node name="House2" type="Sprite2D" parent="Background/Buildings" unique_id=1389336905]
+position = Vector2(916.25, 48.75)
+texture = ExtResource("11_2kf14")
+
+[node name="House3" type="Sprite2D" parent="Background/Buildings" unique_id=346946827]
+position = Vector2(1023.75, 256.875)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("11_2kf14")
+
+[node name="Tower" type="Sprite2D" parent="Background/Buildings" unique_id=1817093684]
+position = Vector2(914.375, 181.25)
+texture = ExtResource("12_yk7bl")
+
+[node name="Tree" type="Sprite2D" parent="Background/Buildings" unique_id=1536636160]
+position = Vector2(203.74998, 160)
+texture = ExtResource("13_ublql")
+
+[node name="Tree2" type="Sprite2D" parent="Background/Buildings" unique_id=65095659]
+position = Vector2(278.75, 71.875)
+texture = ExtResource("13_ublql")
+
+[node name="DecorationsLayer" type="TileMapLayer" parent="Background" unique_id=1833276144]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAOAAYABAAAAAAAAAAMAAUABAABAAAAAAAMAAEABAAAAAAAAAAJAAcABQAAAAAAAAAFAAUABQABAAAAAAAJAAIABQABAAAAAAAGAAEABQAAAAAAAAABAAQABQAAAAAAAAAOAAcABQAAAAAAAAADAAUABQADAAAAAAAKAAAABQACAAAAAAAOAAEABQAAAAAAAAAOAAQABQABAAAAAAAGAAgABQABAAAAAAAMAAgABQAAAAAAAAABAAIABwAAAAAAAAACAAAABwABAAAAABARAAMABQACAAAAAAARAAEABQABAAAAAAAPAAAABQAAAAAAABAQAAkABQAAAAAAABAPAAkABQADAAAAAAABAAgABgAAAAAAAAAEAAkABgABAAAAAAA=")
+tile_set = SubResource("TileSet_vrixv")
+
+[node name="Units" type="Node2D" parent="Background" unique_id=129406634]
+y_sort_enabled = true
+
+[node name="LeftSpawn" type="Node2D" parent="Background" unique_id=208291311]
+position = Vector2(-70, 530)
+
+[node name="RightSpawn" type="Node2D" parent="Background" unique_id=1380465942]
+position = Vector2(1220, 530)
+
+[node name="TopLeftIcons" parent="." unique_id=864569739 instance=ExtResource("2_0vi41")]
+z_index = 3
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 112.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=184925348]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 778.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 24
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=415976416]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CenterContainer" unique_id=722728801]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.95, 0.95)
+texture = ExtResource("15_2kf14")
+
+[node name="GameTitle" parent="VBoxContainer/CenterContainer" unique_id=1861715996 instance=ExtResource("15_402y8")]
+layout_mode = 2
+text = "They are hundreds"
+shadowed = true
+font_size = 64
+
+[node name="StartGameButton" parent="VBoxContainer" unique_id=330660929 instance=ExtResource("3_0vi41")]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="LoadGameButton" parent="VBoxContainer" unique_id=651092531 instance=ExtResource("3_0vi41")]
+layout_mode = 2
+size_flags_horizontal = 6
+label_text = "Load Game"
+
+[node name="QuitButton" parent="VBoxContainer" unique_id=1982383288 instance=ExtResource("3_0vi41")]
+layout_mode = 2
+size_flags_horizontal = 6
+label_text = "Quit"

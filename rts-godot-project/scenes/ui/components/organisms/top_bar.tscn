@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ciyc06aac8k4u"]
+
+[ext_resource type="PackedScene" uid="uid://uwy3k0jg5wmo" path="res://scenes/ui/components/molecules/top_bar_icons.tscn" id="1_ic75j"]
+[ext_resource type="Script" uid="uid://c1ik7673vs6qd" path="res://scenes/ui/components/organisms/top_bar.gd" id="1_rvrsj"]
+[ext_resource type="PackedScene" uid="uid://d2vr1eqiq0y4p" path="res://scenes/ui/components/molecules/wave_info.tscn" id="2_yitrm"]
+[ext_resource type="PackedScene" uid="uid://c52057usofgy7" path="res://scenes/ui/components/molecules/resource_panel.tscn" id="3_f3w30"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouqu7"]
+content_margin_left = 48.0
+content_margin_top = 8.0
+content_margin_right = 48.0
+content_margin_bottom = 8.0
+bg_color = Color(0.5137255, 0.4, 0.18431373, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.7115942, 0.56441224, 0.28902206, 1)
+shadow_size = 4
+
+[node name="TopBar" type="PanelContainer" unique_id=97617913]
+custom_minimum_size = Vector2(0, 180)
+custom_maximum_size = Vector2(-1, 180)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ouqu7")
+script = ExtResource("1_rvrsj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=591691874]
+layout_mode = 2
+alignment = 1
+
+[node name="TopBarIcons" parent="HBoxContainer" unique_id=864569739 instance=ExtResource("1_ic75j")]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+
+[node name="WaveInfo" parent="HBoxContainer" unique_id=1222134407 instance=ExtResource("2_yitrm")]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+mouse_filter = 1
+
+[node name="ResourcePanel" parent="HBoxContainer" unique_id=1319394354 instance=ExtResource("3_f3w30")]
+layout_mode = 2
+size_flags_horizontal = 10

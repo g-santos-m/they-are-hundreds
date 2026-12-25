@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dpcvaar3sdux3"]
+
+[ext_resource type="Script" uid="uid://bymdwrudccmso" path="res://scenes/entities/enemies/base_enemy.gd" id="1_e0gqf"]
+[ext_resource type="Texture2D" uid="uid://blgevjea6as2l" path="res://assets/textures/entities/enemies/zombie2.png" id="3_xl36c"]
+[ext_resource type="Texture2D" uid="uid://b2r8h5uum6d2u" path="res://assets/textures/entities/enemies/zombie0.png" id="4_cuato"]
+[ext_resource type="Texture2D" uid="uid://0wy3iro50q1h" path="res://assets/textures/entities/enemies/zombie1.png" id="5_tvoxq"]
+[ext_resource type="Texture2D" uid="uid://cs0rjejfr4y3j" path="res://assets/textures/entities/enemies/zombie3.png" id="6_8qq8f"]
+[ext_resource type="PackedScene" uid="uid://dn72hx05oapx5" path="res://scenes/entities/components/attack_component.tscn" id="7_ohmky"]
+[ext_resource type="PackedScene" uid="uid://dyjc7xlgqf668" path="res://scenes/entities/components/range_component.tscn" id="8_13q7i"]
+[ext_resource type="PackedScene" uid="uid://cfqtyidaoicm7" path="res://scenes/entities/components/health_component.tscn" id="9_2g3lp"]
+[ext_resource type="PackedScene" uid="uid://xwmkq2hv7j3b" path="res://scenes/entities/components/saving_component.tscn" id="9_i2g43"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xqses"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cuato")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tvoxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xl36c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8qq8f")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3d0nf"]
+radius = 21.0
+height = 58.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xqses"]
+radius = 23.0
+height = 62.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xqses"]
+radius = 150.0
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=917598100]
+collision_layer = 2
+collision_mask = 31
+motion_mode = 1
+script = ExtResource("1_e0gqf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=198998156]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_xqses")
+animation = &"attack"
+frame_progress = 0.5953698
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1798760610]
+position = Vector2(0, -23)
+shape = SubResource("CapsuleShape2D_3d0nf")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=762855349]
+avoidance_enabled = true
+avoidance_layers = 2
+avoidance_mask = 2
+
+[node name="AttackComponent" parent="." unique_id=1099593692 instance=ExtResource("7_ohmky")]
+
+[node name="HealthComponent" parent="." unique_id=1745330916 instance=ExtResource("9_2g3lp")]
+position = Vector2(0, -62)
+
+[node name="AttackRange" parent="." unique_id=1357743773 instance=ExtResource("8_13q7i")]
+collision_mask = 5
+
+[node name="RangeBox" type="CollisionShape2D" parent="AttackRange" unique_id=732615573]
+position = Vector2(0, -23)
+shape = SubResource("CapsuleShape2D_xqses")
+
+[node name="DetectionRange" parent="." unique_id=114068512 instance=ExtResource("8_13q7i")]
+collision_mask = 1
+monitorable = false
+
+[node name="DetectionBox" type="CollisionShape2D" parent="DetectionRange" unique_id=676277600]
+shape = SubResource("CircleShape2D_xqses")
+
+[node name="SavingComponent" parent="." unique_id=1551973091 instance=ExtResource("9_i2g43")]

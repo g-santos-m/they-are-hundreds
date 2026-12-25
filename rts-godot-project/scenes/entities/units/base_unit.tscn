@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://1omyikrr2oxx"]
+
+[ext_resource type="Script" uid="uid://b2ttc7av7gxfw" path="res://scenes/entities/units/base_unit.gd" id="1_4fbn4"]
+[ext_resource type="Texture2D" uid="uid://dg7ri3m2xuj3y" path="res://assets/textures/entities/units/worker0.png" id="3_eeucy"]
+[ext_resource type="Texture2D" uid="uid://8xix0i3rrvlw" path="res://assets/textures/entities/units/worker1.png" id="4_xypht"]
+[ext_resource type="Texture2D" uid="uid://bj755bjrrlli7" path="res://assets/textures/entities/units/worker2.png" id="5_88e8r"]
+[ext_resource type="Texture2D" uid="uid://g67atihhyk8u" path="res://assets/textures/entities/units/worker3.png" id="6_5jg8g"]
+[ext_resource type="PackedScene" uid="uid://xwmkq2hv7j3b" path="res://scenes/entities/components/saving_component.tscn" id="7_4fbn4"]
+[ext_resource type="PackedScene" uid="uid://cfqtyidaoicm7" path="res://scenes/entities/components/health_component.tscn" id="7_xpu48"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k1lsw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_eeucy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xypht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_88e8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5jg8g")
+}],
+"loop": 1,
+"name": &"animation",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_loskt"]
+radius = 11.0
+height = 24.0
+
+[node name="BaseUnit" type="CharacterBody2D" unique_id=1996506914]
+collision_mask = 31
+safe_margin = 0.05
+script = ExtResource("1_4fbn4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=132714460]
+position = Vector2(0, -28)
+sprite_frames = SubResource("SpriteFrames_k1lsw")
+animation = &"animation"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1674712769]
+position = Vector2(0, -11)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_loskt")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1470258585]
+target_desired_distance = 40.0
+avoidance_enabled = true
+
+[node name="HealthComponent" parent="." unique_id=1745330916 instance=ExtResource("7_xpu48")]
+position = Vector2(0, -64)
+
+[node name="SavingComponent" parent="." unique_id=1551973091 instance=ExtResource("7_4fbn4")]

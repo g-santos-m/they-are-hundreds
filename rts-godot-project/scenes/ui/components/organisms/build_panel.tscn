@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dim42iava0dkf"]
+
+[ext_resource type="PackedScene" uid="uid://de38muyefobw8" path="res://scenes/ui/components/molecules/build_button.tscn" id="1_3wjke"]
+[ext_resource type="Script" uid="uid://cgo4muf0fb5mp" path="res://scenes/ui/components/organisms/build_panel.gd" id="1_txob7"]
+[ext_resource type="Resource" uid="uid://fa0ptlfe3n82" path="res://scenes/systems/build_costs.tres" id="2_nxbn1"]
+[ext_resource type="Texture2D" uid="uid://day4ix61nvb5m" path="res://assets/textures/entities/buildings/house.png" id="2_x6ke7"]
+[ext_resource type="Texture2D" uid="uid://dkwlxebo24og4" path="res://assets/textures/entities/units/knight0.png" id="3_eup01"]
+[ext_resource type="Texture2D" uid="uid://c3qttg5c45yop" path="res://assets/textures/entities/units/archer1.png" id="4_ms3jd"]
+[ext_resource type="Texture2D" uid="uid://boh0loyva8hns" path="res://assets/textures/ui/hud/tower_icon.png" id="4_qwis8"]
+[ext_resource type="Texture2D" uid="uid://fx1lvfmv7b0i" path="res://assets/textures/entities/buildings/wall.png" id="6_dy2ed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrixv"]
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.8156863, 0.6627451, 0.3764706, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5137255, 0.4, 0.18431373, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb1re"]
+atlas = ExtResource("6_dy2ed")
+region = Rect2(0, 128, 64, 64)
+
+[node name="BuildPanel" type="PanelContainer" unique_id=244630244]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -331.0
+offset_top = -356.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vrixv")
+script = ExtResource("1_txob7")
+_build_costs = ExtResource("2_nxbn1")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1579881017]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="WorkerButton" parent="GridContainer" unique_id=570974836 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+
+[node name="KnightButton" parent="GridContainer" unique_id=275053535 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+label_text = "Knight"
+button_icon = ExtResource("3_eup01")
+
+[node name="ArcherButton" parent="GridContainer" unique_id=1262109275 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+label_text = "Archer"
+button_icon = ExtResource("4_ms3jd")
+
+[node name="HouseButton" parent="GridContainer" unique_id=392485595 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+label_text = "House"
+button_icon = ExtResource("2_x6ke7")
+
+[node name="WallButton" parent="GridContainer" unique_id=1622535266 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+label_text = "Wall"
+button_icon = SubResource("AtlasTexture_vb1re")
+
+[node name="TowerButton" parent="GridContainer" unique_id=1368757292 instance=ExtResource("1_3wjke")]
+layout_mode = 2
+label_text = "Tower"
+button_icon = ExtResource("4_qwis8")

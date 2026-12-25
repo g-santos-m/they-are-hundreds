@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b1kbihj7hygql"]
+
+[ext_resource type="PackedScene" uid="uid://dpcvaar3sdux3" path="res://scenes/entities/enemies/base_enemy.tscn" id="1_0k52c"]
+[ext_resource type="Texture2D" uid="uid://byephscsxbhxy" path="res://assets/textures/entities/enemies/fat-zombie0.png" id="2_0x4jf"]
+[ext_resource type="Script" uid="uid://cexivcq7x1agk" path="res://scenes/entities/enemies/fat_zombie.gd" id="2_pwyqh"]
+[ext_resource type="Resource" uid="uid://6sdv4s4gbs0r" path="res://scenes/entities/enemies/fat_zombie_stats.tres" id="2_wi2in"]
+[ext_resource type="Texture2D" uid="uid://yictymf65a8o" path="res://assets/textures/entities/enemies/fat-zombie1.png" id="3_wi2in"]
+[ext_resource type="Texture2D" uid="uid://cubco188m5swh" path="res://assets/textures/entities/enemies/fat-zombie2.png" id="4_ny8a6"]
+[ext_resource type="Texture2D" uid="uid://i6dfx33eaqrr" path="res://assets/textures/entities/enemies/fat-zombie3.png" id="5_x46ud"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xqses"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0x4jf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wi2in")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ny8a6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x46ud")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vrixv"]
+radius = 12.0
+height = 28.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e0gqf"]
+radius = 17.0
+height = 38.0
+
+[node name="FatZombie" unique_id=917598100 instance=ExtResource("1_0k52c")]
+script = ExtResource("2_pwyqh")
+stats = ExtResource("2_wi2in")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=198998156]
+sprite_frames = SubResource("SpriteFrames_xqses")
+frame_progress = 0.0
+
+[node name="CollisionBox" parent="." index="1" unique_id=1798760610]
+position = Vector2(0, -12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vrixv")
+
+[node name="RangeBox" parent="AttackRange" parent_id_path=PackedInt32Array(1357743773) index="0" unique_id=732615573]
+position = Vector2(0, -12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e0gqf")
+
+[node name="DetectionBox" parent="DetectionRange" parent_id_path=PackedInt32Array(114068512) index="0" unique_id=676277600]
+visible = false
